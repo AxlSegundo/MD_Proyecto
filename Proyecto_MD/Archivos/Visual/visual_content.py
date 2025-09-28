@@ -3,9 +3,6 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from collections import Counter
 from typing import Dict, Any, List, Tuple
-
-# Importa tus utilidades existentes
-# Asegúrate de que esta ruta sea correcta en tu proyecto
 from Archivos.Preprocesamiento.preprocessing import clean_tokenize, plot_top
 
 
@@ -17,40 +14,7 @@ def visualize_content_stats(
     show_head: bool = True,
     do_plots: bool = True,
 ) -> Dict[str, Any]:
-    """
-    Lee el CSV de Amazon Reviews, muestra/guarda visualizaciones básicas de EDA
-    y calcula las palabras más frecuentes por clase (contenido y títulos) en streaming.
 
-    Parameters
-    ----------
-    path : str
-        Ruta al CSV (por ejemplo "Proyecto_MD/Data/train.csv").
-    chunksize : int
-        Tamaño de lote para lectura por partes (streaming).
-    top_k_content : int
-        Top-K de palabras a reportar para contenido.
-    top_k_title : int
-        Top-K de palabras a reportar para títulos.
-    show_head : bool
-        Si True, imprime las primeras 10 filas y metadatos.
-    do_plots : bool
-        Si True, muestra las gráficas.
-
-    Returns
-    -------
-    Dict[str, Any]
-        Diccionario con resultados clave del EDA:
-        {
-          "class_counts": pd.Series,
-          "mean_lengths": pd.Series,
-          "top_pos_content": List[Tuple[str,int]],
-          "top_neg_content": List[Tuple[str,int]],
-          "top_pos_title": List[Tuple[str,int]],
-          "top_neg_title": List[Tuple[str,int]],
-        }
-    """
-
-    # ====== Lectura inicial (pequeña) para EDA básico ======
     df = pd.read_csv(path, header=None)
     df.columns = ["qualification", "title", "content"]
 
@@ -60,7 +24,7 @@ def visualize_content_stats(
         print("\nNúmero de columnas:", len(df.columns))
         print("Nombres de las columnas:", df.columns.tolist())
 
-    # Distribución de clases
+
     class_counts = df["qualification"].value_counts()
     print("\nDistribución de clases (conteo rápido con lectura inicial):")
     print(class_counts)
@@ -74,7 +38,7 @@ def visualize_content_stats(
         plt.tight_layout()
         plt.show()
 
-    # Longitud de reseñas (conteo de palabras)
+
     df["review_length"] = df["content"].apply(lambda x: len(str(x).split()))
 
     if do_plots:
@@ -90,7 +54,7 @@ def visualize_content_stats(
     print("\nLongitud promedio de reseñas por clase:")
     print(mean_lengths)
 
-    # ====== Streaming para frecuencias (contenido) ======
+
     pos_counts_content: Counter = Counter()
     neg_counts_content: Counter = Counter()
 
@@ -117,7 +81,7 @@ def visualize_content_stats(
     print("\nTop {} (contenido) POSITIVAS:".format(top_k_content), top_pos_content)
     print("Top {} (contenido) NEGATIVAS:".format(top_k_content), top_neg_content)
 
-    # ====== Streaming para frecuencias (títulos) ======
+
     pos_counts_title: Counter = Counter()
     neg_counts_title: Counter = Counter()
 
@@ -144,7 +108,7 @@ def visualize_content_stats(
     print("\nTop {} (títulos) POSITIVAS:".format(top_k_title), top_pos_title)
     print("Top {} (títulos) NEGATIVAS:".format(top_k_title), top_neg_title)
 
-    # Gráficas de Top words (usa tu helper plot_top)
+
     if do_plots:
         plot_top(top_pos_title, "Títulos – Top {} palabras (Positivas)".format(top_k_title))
         plot_top(top_neg_title, "Títulos – Top {} palabras (Negativas)".format(top_k_title))
