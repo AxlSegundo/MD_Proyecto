@@ -1,0 +1,27 @@
+# Ignorar todo el entorno virtual
+Proyecto_MD/Include/
+Proyecto_MD/Lib/
+Proyecto_MD/Scripts/
+Proyecto_MD/Share/
+Proyecto_MD/pyenv.cfg
+Proyecto_MD/Data/
+Proyecto_MD/Archivos/Preprocesamiento/__pycache__/
+Proyecto_MD/Archivos/Visual/__pycache__/
+# Ignorar archivos de Python temporales y caché
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Ignorar archivos de entorno
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Ignorar archivos de configuración personalizados
+*.ini
+*.cfg
